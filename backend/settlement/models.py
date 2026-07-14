@@ -41,7 +41,8 @@ class ActionPlan(models.Model):
 
     def __str__(self):
         return f"{self.user.first_name}'s action plan"
-    
+
+
 class Phase(models.Model):
     action_plan = models.ForeignKey(ActionPlan, on_delete=models.CASCADE, related_name='phases')
     phase_name = models.CharField(max_length=50)
@@ -52,6 +53,8 @@ class Phase(models.Model):
 
     def __str__(self):
         return self.phase_name
+    
+
     
 class Step(models.Model):
     phase = models.ForeignKey(Phase, on_delete=models.CASCADE, related_name='steps')
