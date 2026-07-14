@@ -1,3 +1,45 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404
+from rest_framework import viewsets
+from rest_framework.views import APIView
+from rest_framework.response import Response
 
 # Create your views here.
+
+from .serializers import UserProfileSerializer, StepSerializer, PhaseSerializer, ActionPlanSerializer
+from .models import UserProfile, ActionPlan, Phase, Step
+
+class UserProfileViewset(viewsets.ModelViewSet):
+    def get_queryset(self):
+        return UserProfile.objects.filter(user=self.request.user)
+    
+    serializer_class = UserProfileSerializer
+
+
+class ActionPlanViewset(viewsets.ReadOnlyModelViewSet):
+    def get_queryset(self):
+        return ActionPlan.objects.filter(user=self.request.user)
+    serializer_class = ActionPlanSerializer
+
+
+class PhaseViewset(viewsets.ReadOnlyModelViewSet):
+    def get_queryset(self):
+        return Phase.objects.filter(action_plan__user=self.request.user)
+    serializer_class = PhaseSerializer
+
+class StepApiView(APIView):
+    def get(self, request, id=None):
+        if id:
+            step = get_object_or_404(Step, id=id)
+            serializer = StepSerializer(step)
+            return Response(serializer.data)
+        steps = Step.objects.filter(phase__action_plan__user=self.request.user)
+        serializer = StepSerializer(steps, many=True)
+        return Response(serializer.data)
+    
+    def patch(self, request, id, partial=True):
+        step = get_object_or_404(Step, id=id)
+        serializer = StepSerializer(step, data=request.data, partial=partial)
+        if serializer.is_valid():
+            step = serializer.save()
+            return Response(StepSerializer(step).data)
+        return Response(serializer.errors, status=400)
