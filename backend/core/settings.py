@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'rest_framework.authtoken',
     'djoser',
+    'users',
 ]
 
 MIDDLEWARE = [
@@ -130,6 +131,9 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+# Custom user model
+AUTH_USER_MODEL = 'users.CustomUser'
+
 # rest_framework settings
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
@@ -143,11 +147,8 @@ REST_FRAMEWORK = {
 
 # djoser authentication settings
 DJOSER = {
-    #'USER_ID_FIELD': 'email',
-    #'LOGIN_FIELD': 'email',
+    'USER_ID_FIELD': 'email',
+    'LOGIN_FIELD': 'email',
     'USER_CREATE_PASSWORD_RETYPE': True,
-    #'SERIALIZERS': {
-     #   'user_create': 'djoser.serializers.UserCreateSerializer',
-    #},
    
 }
