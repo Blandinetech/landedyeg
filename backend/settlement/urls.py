@@ -14,8 +14,8 @@ router.register('phase', PhaseViewset, basename='phase')
 
 
 urlpatterns = [
-    # StepAPIView is manually routed because we need custom
-    # id parameter in the path for the get and patch
+    # StepAPIView is manually routed because because APIView is not
+    # compatible with DefaultRouter
 
     path('steps/', StepApiView.as_view(), name='step-api'),
     path('steps/<int:id>/', StepApiView.as_view(), name='steps-details'),

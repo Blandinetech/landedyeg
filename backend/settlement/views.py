@@ -2,6 +2,7 @@ from django.shortcuts import get_object_or_404
 from rest_framework import viewsets
 from rest_framework.views import APIView
 from rest_framework.response import Response
+from rest_framework.permissions import IsAuthenticated
 
 # Create your views here.
 
@@ -9,6 +10,8 @@ from .serializers import UserProfileSerializer, StepSerializer, PhaseSerializer,
 from .models import UserProfile, ActionPlan, Phase, Step
 
 class UserProfileViewset(viewsets.ModelViewSet):
+    permission_classes = [IsAuthenticated]
+
     def get_queryset(self):
         return UserProfile.objects.filter(user=self.request.user)
     
@@ -16,17 +19,23 @@ class UserProfileViewset(viewsets.ModelViewSet):
 
 
 class ActionPlanViewset(viewsets.ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated]
+
     def get_queryset(self):
         return ActionPlan.objects.filter(user=self.request.user)
     serializer_class = ActionPlanSerializer
 
 
 class PhaseViewset(viewsets.ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated]
+
     def get_queryset(self):
         return Phase.objects.filter(action_plan__user=self.request.user)
     serializer_class = PhaseSerializer
 
 class StepApiView(APIView):
+    permission_classes = [IsAuthenticated]
+    
     def get(self, request, id=None):
         if id:
             step = get_object_or_404(Step, id=id)
