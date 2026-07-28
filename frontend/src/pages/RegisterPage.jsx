@@ -1,29 +1,93 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
+import BASE_URL from '../services/api';
+
 
 function RegisterPage(){
-    const [firstname , setFirstname] = useState('');
-    const [lastname , setLastname] = useState('');
-    const [email , setEmail] = useState('');
-    const [password , setPassword] = useState('');
+
+    const [firstname , setFirstname] = useState('')
+    const [lastname , setLastname] = useState('')
+    const [email , setEmail] = useState('')
+    const [password , setPassword] = useState('')
     const [confirmPassword, setConfirmPassword] = useState('')
 
-    function handleSubmit(event) {
-        event.preventDefault();
-        console.log({
-            firstname,
-            lastname,
-            email,
-            password,
-            confirmPassword
-    });
+    const [errors, setErrors] = useState({})
+    const [isLoading, setIsLoading] = useState(false)
+    
+    const navigate = useNavigate()
+
+    async function handleSubmit(event) {
+        event.preventDefault()
+
+        setErrors({})
+
+        // frontend validation before sending to django
+        const newErrors = {}
+
+        if (!firstname.trim()) {
+            newErrors.firstname = 'First name required'
+        }
+        if (!lastname.trim()) {
+            newErrors.lastname = 'Last name required'
+        }
+        if (!email.trim()) {
+            newErrors.email = 'Email required'
+        }
+        if (!password.trim()) {
+            newErrors.password = 'Password required'
+        }else if (password.length < 8) {
+            newErrors.password = 'Password must be at least 8 characters'
+        }
+        if (password !== confirmPassword) {
+            newErrors.confirmPassword = 'Passwords do not match'
+        }
+
+        
+        if (Object.keys(newErrors).length > 0) {
+                setErrors(newErrors)
+                return
+        }
+        try {
+            setIsLoading(true)
+            const response = await fetch(`${BASE_URL}/auth/users/`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                first_name: firstname,
+                last_name: lastname,
+                email: email,
+                password: password,
+                re_password: confirmPassword
+              }) 
+            })
+            const data = await response.json();
+            if (response.ok) {
+                setFirstname('')
+                setLastname('')
+                setEmail('')
+                setPassword('')
+                setConfirmPassword('')
+                navigate('/login')
+            } else {
+                const errorMessages = Object.values(data).flat()
+                setErrors({ general: errorMessages.join(' ') })
+            }
+        } catch (error) {
+            setErrors({ general: 'Network error. Please try again.' })
+        } finally {
+            // stops the loading state whether the request succeed of fail
+            setIsLoading(false)
+        }
+        
 
     }
 
 
     return (
         <>
-            
+            {errors.general && <p className="text-red-500 text-center mb-4">{errors.general}</p>}
             
             <div className="min-h-screen flex items-center justify-center bg-base-200 px-4">
                 <div className="card w-full bg-base-100 max-w-xl shadow-xl">
@@ -48,6 +112,9 @@ function RegisterPage(){
                                     value={firstname}
                                     onChange={(e) => setFirstname(e.target.value)}
                                 />
+                                {errors.firstname && 
+                                    <p className="text-red-500 text-sm mt-1">{errors.firstname}</p>
+                                }
                             </div>
                             <div className="flex flex-col">
                                 <label className="label">
@@ -61,6 +128,9 @@ function RegisterPage(){
                                     value={lastname}
                                     onChange={(e) => setLastname(e.target.value)}
                                 />
+                                {errors.lastname && 
+                                    <p className="text-red-500 text-sm mt-1">{errors.lastname}</p>
+                                }
                             </div>
                             <div className="flex flex-col">
                                 <label className="label">
@@ -75,6 +145,9 @@ function RegisterPage(){
                                     onChange={(e) => setEmail(e.target.value)}
 
                                 />
+                                {errors.email && 
+                                    <p className="text-red-500 text-sm mt-1">{errors.email}</p>
+                                }
                             </div>
                             <div className="flex flex-col">
                                 <label className="label">
@@ -88,6 +161,9 @@ function RegisterPage(){
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
                                 />
+                                {errors.password && 
+                                    <p className="text-red-500 text-sm mt-1">{errors.password}</p>
+                                }
                             </div>
                             <div className="flex flex-col">
                                 <label className="label">
@@ -101,13 +177,17 @@ function RegisterPage(){
                                     value={confirmPassword}
                                     onChange={(e) => setConfirmPassword(e.target.value)}
                                 />
+                                {errors.confirmPassword && 
+                                    <p className="text-red-500 text-sm mt-1">{errors.confirmPassword}</p>
+                                }
                             </div>
 
                             <div className="flex justify-end">
-                                <button type="submit" 
+                                <button type="submit"
+                                    disabled={isLoading} 
                                     className="btn btn-primary"
                                 >
-                                    Create my account
+                                    {isLoading ? 'Creating account...' : 'Create my account'}
                                 </button>
                             </div>
 
