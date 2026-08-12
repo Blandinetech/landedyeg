@@ -1,7 +1,8 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useState} from 'react';
 import BASE_URL from '../services/api';
-import useLocalStorage from '../hooks/useLocalStorage'
+
+import { useAuth } from '../context/AuthContext';
 
 function LoginPage(){
     const [email , setEmail] = useState('')
@@ -9,7 +10,7 @@ function LoginPage(){
     const [errors, setErrors] = useState({})
     const [isLoading, setIsLoading] = useState(false)
 
-    const [token, setToken] = useLocalStorage('user-token')
+   const { setToken } = useAuth()
     
 
     const navigate = useNavigate()
