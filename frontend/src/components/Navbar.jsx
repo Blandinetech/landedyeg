@@ -1,6 +1,15 @@
 import logo from '../assets/logo.png';
 import { Link } from 'react-router-dom';
+
+import { useAuth } from '../context/AuthContext';
+
 function Navbar() {
+    const { setToken } = useAuth()
+    
+    function handleLogout() {
+        setToken('')
+
+    }
     return (
         
         <div className="navbar bg-base-100 shadow-sm">
@@ -13,8 +22,13 @@ function Navbar() {
             </div>
             <div className="navbar-end">
                 <ul className="menu menu-horizontal px-1">
-                    <li><Link to='/login'>Log in</Link></li>
-                    <li><Link to='/register'>Sign up</Link></li>
+                    <li>
+                        <button className="btn btn-error"
+                                onClick={handleLogout}
+                        >
+                            Log out        
+                        </button></li>
+                    
                 </ul>
             
 
