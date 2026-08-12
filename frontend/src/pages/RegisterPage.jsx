@@ -193,15 +193,15 @@ function RegisterPage(){
 
                         </form>
                         <div className="text-center mt-4">
-                        <p>
-                            Already have an account?
-                        </p>
+                            <p>
+                                Already have an account?
+                            </p>
 
-                        <Link to="/login"
-                            className="link link-primary">
-                            Log in
-                        </Link>
-                    </div>
+                            <Link to="/login"
+                                className="link link-primary">
+                                Log in
+                            </Link>
+                        </div>
                     </div>
                 </div>
 
