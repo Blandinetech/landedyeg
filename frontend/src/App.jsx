@@ -8,19 +8,24 @@ import FormPage from './pages/FormPage';
 import MainLayout from './components/MainLayout';
 import OnboardingPage from './pages/OnboardingPage';
 
+import ProtectedRoute from './components/ProtectedRoute';
+
 function App() {
   return(
     <Routes>
-
+      {/* Public area */}
       <Route path="/" element={<LandingPage />} />
       <Route path="onboarding" element={<OnboardingPage />} />
       <Route path="register" element={<RegisterPage />} />
       <Route path="login" element={<LoginPage />} />
 
-      <Route element={<MainLayout />}> 
-        <Route path="dashboard" element={<DashboardPage />} />
-        <Route path="form" element={<FormPage />} />
-        <Route path="profile" element={<ProfilePage />} />
+      {/* private area */}
+      <Route element={<ProtectedRoute />}>
+        <Route element={<MainLayout />}>
+          <Route path="dashboard" element={<DashboardPage />} />
+          <Route path="form" element={<FormPage />} />
+          <Route path="profile" element={<ProfilePage />} />
+        </Route>
       </Route>
 
     </Routes>
