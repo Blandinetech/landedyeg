@@ -15,17 +15,20 @@ function App() {
     <Routes>
       {/* Public area */}
       <Route path="/" element={<LandingPage />} />
-      <Route path="onboarding" element={<OnboardingPage />} />
       <Route path="register" element={<RegisterPage />} />
       <Route path="login" element={<LoginPage />} />
 
       {/* private area */}
       <Route element={<ProtectedRoute />}>
+
+        <Route path="onboarding" element={<OnboardingPage />} />
+
         <Route element={<MainLayout />}>
           <Route path="dashboard" element={<DashboardPage />} />
           <Route path="form" element={<FormPage />} />
           <Route path="profile" element={<ProfilePage />} />
         </Route>
+        
       </Route>
 
     </Routes>
