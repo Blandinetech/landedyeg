@@ -1,6 +1,17 @@
 from django.db import models
 from django.conf import settings
 
+from .choices import (
+    FAMILY_SITUATION_CHOICES,
+    ENGLISH_LEVEL_CHOICES,
+    SAVINGS_LEVEL_CHOICES,
+    HOUSING_SITUATION_CHOICES,
+    TRANSPORT_PLAN_CHOICES,
+    NETWORK_CHOICES,
+    SCHOOL_TYPE_CHOICES,
+    PRIMARY_LANGUAGE_CHOICES,
+) 
+
 # Create your models here.
 
 
@@ -9,20 +20,23 @@ class UserProfile(models.Model):
 
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
 
-    family_situation = models.CharField(max_length=50)
-    english_level = models.CharField(max_length=50)
-    primary_language = models.CharField(max_length=50)
+    
+
+
+    family_situation = models.CharField(max_length=50, choices=FAMILY_SITUATION_CHOICES)
+    english_level = models.CharField(max_length=50, choices=ENGLISH_LEVEL_CHOICES)
+    primary_language = models.CharField(max_length=50, choices=PRIMARY_LANGUAGE_CHOICES)
     has_job_offer = models.BooleanField()
-    savings_level = models.CharField(max_length=50)
-    housing_situation = models.CharField(max_length=50)
+    savings_level = models.CharField(max_length=50, choices=SAVINGS_LEVEL_CHOICES)
+    housing_situation = models.CharField(max_length=50, choices=HOUSING_SITUATION_CHOICES)
     needs_furniture = models.BooleanField()
-    transport_plan = models.CharField(max_length=50)
-    has_network = models.CharField(max_length=50)
+    transport_plan = models.CharField(max_length=50, choices=TRANSPORT_PLAN_CHOICES)
+    has_network = models.CharField(max_length=50, choices=NETWORK_CHOICES)
     needs_credential_recognition = models.BooleanField()
     needs_survival_job = models.BooleanField()
     needs_resume_help = models.BooleanField()
     wants_to_return_to_school = models.BooleanField()
-    preferred_school_type = models.CharField(max_length=50)
+    preferred_school_type = models.CharField(max_length=50, choices=SCHOOL_TYPE_CHOICES)
 
 
     created_at = models.DateTimeField(auto_now_add=True)
