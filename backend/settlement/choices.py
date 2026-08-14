@@ -47,3 +47,10 @@ PRIMARY_LANGUAGE_CHOICES = (
         ('french', "French"),
         ('other', "Another language"),
     )
+
+PHASE_CHOICES = (
+    ('first_72_hours', 'First 72 hours'),
+    ('week_1_2', 'Week 1-2'),
+    ('week_2_4', 'Week 2-4'),
+    ('month_1_6', 'Month 1-6'),
+)

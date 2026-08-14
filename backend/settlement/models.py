@@ -10,6 +10,8 @@ from .choices import (
     NETWORK_CHOICES,
     SCHOOL_TYPE_CHOICES,
     PRIMARY_LANGUAGE_CHOICES,
+    PHASE_CHOICES,
+
 ) 
 
 # Create your models here.
@@ -59,7 +61,7 @@ class ActionPlan(models.Model):
 
 class Phase(models.Model):
     action_plan = models.ForeignKey(ActionPlan, on_delete=models.CASCADE, related_name='phases')
-    phase_name = models.CharField(max_length=50)
+    phase_name = models.CharField(max_length=50, choices=PHASE_CHOICES)
     order = models.IntegerField()
 
     created_at = models.DateTimeField(auto_now_add=True)
