@@ -78,8 +78,8 @@ class Step(models.Model):
     description = models.TextField()
     tip = models.TextField(blank=True)
     link = models.URLField(blank=True)
-    completed = models.BooleanField()
-    order =models.IntegerField(default=False)
+    completed = models.BooleanField(default=False)
+    order =models.IntegerField()
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
