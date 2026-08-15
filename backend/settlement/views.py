@@ -4,18 +4,24 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 
+from .services import generate_action_plan
 # Create your views here.
 
 from .serializers import UserProfileSerializer, StepSerializer, PhaseSerializer, ActionPlanSerializer
 from .models import UserProfile, ActionPlan, Phase, Step
 
 class UserProfileViewset(viewsets.ModelViewSet):
+    http_method_names = ['get', 'post']  # no put, patch, delete
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
         return UserProfile.objects.filter(user=self.request.user)
     
     serializer_class = UserProfileSerializer
+
+    def perform_create(self, serializer):
+        user_profile = serializer.save(user=self.request.user)
+        generate_action_plan(user_profile)
 
 
 class ActionPlanViewset(viewsets.ReadOnlyModelViewSet):

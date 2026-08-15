@@ -7,13 +7,14 @@ class UserProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = UserProfile
         fields = '__all__'
+        read_only_fields = ['user']
 
 class StepSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Step
         fields = '__all__'
-
+        
 
 class PhaseSerializer(serializers.ModelSerializer):
     steps = StepSerializer(many=True, read_only=True)
