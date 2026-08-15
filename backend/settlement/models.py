@@ -76,9 +76,10 @@ class Step(models.Model):
     phase = models.ForeignKey(Phase, on_delete=models.CASCADE, related_name='steps')
     title = models.CharField(max_length=100)
     description = models.TextField()
-    link = models.URLField()
+    tip = models.TextField(blank=True)
+    link = models.URLField(blank=True)
     completed = models.BooleanField()
-    order =models.IntegerField()
+    order =models.IntegerField(default=False)
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
