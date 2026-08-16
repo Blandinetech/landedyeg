@@ -11,7 +11,7 @@ from .serializers import UserProfileSerializer, StepSerializer, PhaseSerializer,
 from .models import UserProfile, ActionPlan, Phase, Step
 
 class UserProfileViewset(viewsets.ModelViewSet):
-    http_method_names = ['get', 'post']  # no put, patch, delete
+    http_method_names = ['get', 'post']  # no put, patch, delete for this MVP
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
