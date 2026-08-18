@@ -53,7 +53,19 @@ function LoginPage(){
                 setEmail('')
                 setPassword('')
                 setToken(data.auth_token)
-                navigate('/dashboard')
+                const profileResponse = await fetch(`${BASE_URL}/profile/`, {
+                    headers: {
+                        Authorization: `Token ${data.auth_token}`,
+                    },
+                })            
+                
+                const profileData = await profileResponse.json()
+
+                if (profileData.length > 0) {
+                    navigate('/dashboard')
+                } else {
+                    navigate('/form')
+                } 
             } else {
                 const errorMessages = Object.values(data).flat()
                 setErrors({ general: errorMessages.join(' ') })
