@@ -53,29 +53,18 @@ function LoginPage(){
                 setEmail('')
                 setPassword('')
                 setToken(data.auth_token)
-                const profileResponse = await fetch(`${BASE_URL}/profile/`, {
-                    headers: {
-                        Authorization: `Token ${data.auth_token}`,
-                    },
-                })            
                 
-                const profileData = await profileResponse.json()
-
-                if (profileData.length > 0) {
-                    navigate('/dashboard')
-                } else {
-                    navigate('/form')
-                } 
+                navigate('/dashboard')
+                
             } else {
                 const errorMessages = Object.values(data).flat()
                 setErrors({ general: errorMessages.join(' ') })
             }
 
         } catch (error) {
-            console.log("catch executed")
             setErrors({ general: 'Network error. Please try again.' })
         } finally {
-            // stops the loading state whether the request succeed of fail
+            // stops the loading state whether the request succeed or fail
             setIsLoading(false)
         }
         
@@ -84,7 +73,7 @@ function LoginPage(){
 
     return (
         <>
-             <div className="min-h-screen flex items-center justify-center bg-base-200 px-4">
+            <div className="min-h-screen flex items-center justify-center bg-base-200 px-4">
                 <div className="card w-full bg-base-100 max-w-xl shadow-xl">
                     <div className="card-body">
                         <h1 className="text-3xl font-bold text-center">Welcome!</h1>
@@ -151,7 +140,7 @@ function LoginPage(){
                             </p>
 
                             <Link to="/register"
-                                className="link link-primary">
+                                className="btn btn-primary">
                                 Sign up
                             </Link>
                         </div>
