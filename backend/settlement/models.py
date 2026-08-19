@@ -38,7 +38,7 @@ class UserProfile(models.Model):
     needs_survival_job = models.BooleanField()
     needs_resume_help = models.BooleanField()
     wants_to_return_to_school = models.BooleanField()
-    preferred_school_type = models.CharField(max_length=50, choices=SCHOOL_TYPE_CHOICES)
+    preferred_school_type = models.CharField(max_length=50, blank=True, choices=SCHOOL_TYPE_CHOICES)
 
 
     created_at = models.DateTimeField(auto_now_add=True)
