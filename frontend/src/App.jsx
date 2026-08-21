@@ -6,7 +6,6 @@ import ProfilePage from './pages/ProfilePage';
 import DashboardPage from './pages/DashboardPage';
 import FormPage from './pages/FormPage';
 import MainLayout from './components/MainLayout';
-import OnboardingPage from './pages/OnboardingPage';
 
 import ProtectedRoute from './components/ProtectedRoute';
 
@@ -20,8 +19,6 @@ function App() {
 
       {/* private area */}
       <Route element={<ProtectedRoute />}>
-
-        <Route path="onboarding" element={<OnboardingPage />} />
 
         <Route element={<MainLayout />}>
           <Route path="dashboard" element={<DashboardPage />} />
