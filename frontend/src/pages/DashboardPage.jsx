@@ -58,8 +58,53 @@ function DashboardPage(){
         
     }, [])
 
+    async function handleTogleStep(stepId, newCompletedValue) {
+        setErrors({})
 
+        const previousActionPlan = actionPlan
 
+        const updatedPhases = actionPlan.phases.map((phase) => {
+            return {
+                ...phase,
+                steps: phase.steps.map((step) => {
+                    if (step.id === stepId) {
+                        return {
+                            ...step, completed: newCompletedValue
+                        }
+                    }
+                    return step
+                })
+
+            }
+        })
+
+        setActionPlan({...actionPlan, phases: updatedPhases})
+            
+        try {
+           const response = await fetch(`${BASE_URL}/steps/${stepId}/`, {
+              method: 'PATCH',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Token ${token}`,
+              },
+              body: JSON.stringify({
+                completed: newCompletedValue
+              }) 
+            })
+            const data = await response.json()
+            if (response.ok) {
+            } else {
+                // rollback if the server reject the request
+                setActionPlan(previousActionPlan)
+                setErrors({ general: 'Sorry, your step could not be marked as completed. Try again later.'})
+            }
+            
+        } catch (error) {
+            // rollback in case of network errors
+            setActionPlan(previousActionPlan)
+            setErrors({ general: 'Sorry, your step could not be marked as completed. Try again later.' })
+        }
+    }
 
     return (
         <>
@@ -110,6 +155,21 @@ function DashboardPage(){
                                                     Learn more 
                                                 </a>
                                             )}
+                                            <div className="flex items-center gap-3">
+                                                <label htmlFor={`step-${step.id}`} className="label">
+                                                    Mark as Completed
+                                                </label>
+                                                <input
+                                                    id={`step-${step.id}`}
+                                                    type="checkbox"
+                                                    checked= {step.completed || false}
+                                                    onChange={(e) => handleTogleStep(step.id, e.target.checked)}
+                                                    
+                                                    
+                                                />
+                               
+                                
+                                            </div>
                                         </div>
                                     ))}
                                 </div>
