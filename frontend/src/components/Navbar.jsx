@@ -23,11 +23,23 @@ function Navbar() {
             <div className="navbar-end">
                 <ul className="menu menu-horizontal px-1">
                     <li>
+                        <Link to="/dashboard" className="btn btn-ghost">
+                            Dashboard
+                        </Link>
+                    </li>
+                    <li>
+                        <Link to="/profile" className="btn btn-ghost">
+                            Profile
+                        </Link>
+                    </li>
+                    <li>
                         <button className="btn btn-error"
                                 onClick={handleLogout}
                         >
                             Log out        
-                        </button></li>
+                        </button>
+                    
+                    </li>
                     
                 </ul>
             
