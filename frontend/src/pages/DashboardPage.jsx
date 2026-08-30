@@ -91,12 +91,12 @@ function DashboardPage(){
                 completed: newCompletedValue
               }) 
             })
-            const data = await response.json()
-            if (response.ok) {
-            } else {
-                // rollback if the server reject the request
+            
+            if (!response.ok) {
+                // rollback if the server rejects the request
                 setActionPlan(previousActionPlan)
                 setErrors({ general: 'Sorry, your step could not be marked as completed. Try again later.'})
+
             }
             
         } catch (error) {
