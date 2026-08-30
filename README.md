@@ -176,6 +176,7 @@ The generated action plan is organized into four settlement phases:
 
 ## Future Improvements
 
+- Add automated tests for the API, business logic and key application flows.
 - Allow users to update their profile and regenerate their settlement action plan based on their updated information.
 - Expand the library of settlement resources and relevant links.
 - Introduce settlement mentors who can provide guidance and support to newcomers.
