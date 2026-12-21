@@ -14,6 +14,7 @@ class StepSerializer(serializers.ModelSerializer):
     class Meta:
         model = Step
         fields = '__all__'
+        read_only_fields = ['phase', 'title', 'description', 'tip', 'link', 'order']
         
 
 class PhaseSerializer(serializers.ModelSerializer):

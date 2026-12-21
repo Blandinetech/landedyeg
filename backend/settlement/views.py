@@ -44,7 +44,7 @@ class StepApiView(APIView):
     
     def get(self, request, id=None):
         if id:
-            step = get_object_or_404(Step, id=id)
+            step = get_object_or_404(Step, id=id, phase__action_plan__user=request.user)
             serializer = StepSerializer(step)
             return Response(serializer.data)
         steps = Step.objects.filter(phase__action_plan__user=self.request.user)
@@ -52,7 +52,7 @@ class StepApiView(APIView):
         return Response(serializer.data)
     
     def patch(self, request, id, partial=True):
-        step = get_object_or_404(Step, id=id)
+        step = get_object_or_404(Step, id=id, phase__action_plan__user=request.user)
         serializer = StepSerializer(step, data=request.data, partial=partial)
         if serializer.is_valid():
             step = serializer.save()
