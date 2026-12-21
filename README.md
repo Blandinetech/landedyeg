@@ -2,6 +2,8 @@
 
 A personalized settlement guide designed to help Permanent Residents settle in Edmonton.
 
+> **Status:** MVP, a personal project that is still evolving.
+
 ## Overview
 
 LANDEDYEG is a full-stack web application designed to help Permanent Residents settle in Edmonton. 
@@ -18,6 +20,11 @@ Users provide information about their family situation, language, employment, ho
 - Read-only profile view
 - Conditional recommendations based on the user's situation
 
+## Screenshots
+
+![Landing page](docs/screenshots/landing.png)
+![Onboarding form](docs/screenshots/form.png)
+![Action plan dashboard](docs/screenshots/dashboard.png)
 
 ## Tech Stack
 
@@ -137,17 +144,18 @@ Do not commit your `.env` file or any sensitive credentials to the repository.
 
 ## API
 
-The backend exposes a REST API for authentication, user profiles and settlement plans.
+All endpoints are under `/api/v1/`. Except registration and login, every endpoint
+requires the header `Authorization: Token <token>`.
 
-### Main Endpoints
-
-| Endpoint | Purpose |
-|---|---|
-| `/profile/` | Retrieve the authenticated user's profile |
-| `/action-plan/` | Retrieve the user's personalized action plan |
-| `/phase/` | Access action plan phases |
-| `/steps/` | Access action plan steps |
-| `/steps/<int:id>/` | Access or update a specific action plan step |
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/auth/users/` | Register a new account |
+| POST | `/auth/token/login/` | Log in and get a token |
+| GET, POST | `/profile/` | Get or create the user's profile (creating it generates the action plan) |
+| GET | `/action-plan/` | Get the action plan with its phases and steps |
+| GET | `/phase/` | List the user's phases |
+| GET | `/steps/` | List the user's steps |
+| GET, PATCH | `/steps/<id>/` | Read a step or mark it as completed |
 
 The API is built with Django REST Framework and uses token-based authentication.
 
@@ -174,15 +182,29 @@ The generated action plan is organized into four settlement phases:
 - Week 2-4
 - Month 1-6
 
+## Security Notes and Known Limitations
+
+- Step endpoints check that a step belongs to the authenticated user (covered by automated tests).
+- For now, the authentication token is stored in `localStorage`. I plan to refactor this before any production use.
+- The app runs in development mode (`DEBUG = True`) and is not production-ready.
+- Automated tests currently cover step access control only.
+
+## Running the Tests
+
+From the `backend/` directory:
+
+    py manage.py test settlement
+
 ## Future Improvements
 
-- Add automated tests for the API, business logic and key application flows.
+- Expand automated tests (currently limited to step access control) to the rest of the API and the plan-generation rules.
 - Allow users to update their profile and regenerate their settlement action plan based on their updated information.
 - Expand the library of settlement resources and relevant links.
 - Introduce settlement mentors who can provide guidance and support to newcomers.
 - Build a community feature where users can connect, share experiences and support each other.
 - Add a dedicated completed tasks section so users can track their progress while keeping the main dashboard focused on outstanding tasks.
 - Continue improving the personalization and usefulness of settlement recommendations.
+
 
 ## Author
 
